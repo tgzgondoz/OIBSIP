@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tatenda | Web Developer</title>
+<style>
+:root { --bg:#f5f8f7; --ink:#12302d; --accent:#0f766e; --soft:#dcebe8; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+h1,h2,h3 { font-family:Georgia,serif; line-height:1.2; }
+h1 { font-size:clamp(2.4rem,7vw,4.5rem); }
+h2 { font-size:2rem; margin-bottom:1rem; }
+a { color:inherit; }
+nav { position:sticky; top:0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:1rem 6vw; background:var(--ink); color:var(--bg); }
+nav div { display:flex; gap:1.25rem; }
+nav a { text-decoration:none; }
+section, header { padding:4.5rem 6vw; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:2rem; }
+.btn { display:inline-block; margin-top:1.5rem; padding:.8rem 1.6rem; background:var(--accent); color:#fff; text-decoration:none; border-radius:4px; }
+footer { padding:2rem 6vw; text-align:center; background:var(--ink); color:var(--bg); }
+header { text-align:center; background:var(--soft); }
+.avatar { width:130px; height:130px; margin:0 auto 1rem; display:grid; place-items:center; border-radius:50%; background:var(--accent); color:#fff; font:4rem Georgia,serif; }
+ul { list-style:none; }
+li { padding:1rem; border-left:4px solid var(--accent); background:var(--soft); }
+article { padding:1.5rem; border:1px solid var(--accent); border-radius:8px; }
+
+h1,h2 { letter-spacing:-.02em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+:root { --bg:#fff; --ink:#131a3a; --accent:#4338ca; --soft:#eef0ff; }
+header { background:var(--ink); color:#fff; text-align:left; padding-block:7rem; }
+.avatar { margin:0 0 1.5rem; border:5px solid #a5b4fc; }
+header p { font-size:1.4rem; color:#c7d2fe; }
+article { transition:transform .2s, box-shadow .2s; }
+article:hover { transform:translateY(-4px); box-shadow:8px 8px 0 var(--soft); }
+</style>
+</head>
+<body>
+<nav><strong>Tatenda</strong><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+<header>
+  <div class="avatar" role="img" aria-label="Avatar placeholder">T</div>
+  <h1>Tatenda</h1>
+  <p>Web developer and designer</p>
+</header>
+<section id="about"><h2>About me</h2><p>I am a web development intern who enjoys turning ideas into clean, responsive websites. I am building my skills in front-end development and design.</p></section>
+<section id="skills"><h2>Skills</h2><ul class="grid"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Git and GitHub</li></ul></section>
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="grid">
+    <article><h3>Coffee landing page</h3><p>A responsive one-page site for a fictional coffee brand.</p><a href="https://github.com/YOUR-USERNAME/OIBSIP">View on GitHub</a></article>
+    <article><h3>Temperature converter</h3><p>Converts Celsius, Fahrenheit and Kelvin with input checks.</p><a href="https://github.com/YOUR-USERNAME/OIBSIP">View on GitHub</a></article>
+  </div>
+</section>
+<section id="contact"><h2>Contact</h2><p>Tatenda<br><a href="mailto:you@example.com">you@example.com</a><br><a href="https://github.com/YOUR-USERNAME">GitHub</a> | <a href="https://linkedin.com/in/YOUR-PROFILE">LinkedIn</a></p></section>
+<footer>Designed and built by Tatenda</footer>
+</body>
+</html>

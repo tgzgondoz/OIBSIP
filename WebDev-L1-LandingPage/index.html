@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember & Bean Coffee</title>
+<style>
+:root { --bg:#fbf7f2; --ink:#2b1a12; --accent:#a4471d; --soft:#efe0cf; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+h1,h2,h3 { font-family:Georgia,serif; line-height:1.2; }
+h1 { font-size:clamp(2.4rem,7vw,4.5rem); }
+h2 { font-size:2rem; margin-bottom:1rem; }
+a { color:inherit; }
+nav { position:sticky; top:0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:1rem 6vw; background:var(--ink); color:var(--bg); }
+nav div { display:flex; gap:1.25rem; }
+nav a { text-decoration:none; }
+section, header { padding:4.5rem 6vw; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:2rem; }
+.btn { display:inline-block; margin-top:1.5rem; padding:.8rem 1.6rem; background:var(--accent); color:#fff; text-decoration:none; border-radius:4px; }
+footer { padding:2rem 6vw; text-align:center; background:var(--ink); color:var(--bg); }
+header { background:var(--soft); min-height:70vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+h1 { max-width:14ch; margin-bottom:1rem; }
+article { border-top:3px solid var(--accent); padding-top:1rem; }
+.alt { background:var(--soft); }
+blockquote { font:italic 1.4rem Georgia,serif; }
+
+h1,h2 { letter-spacing:-.02em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+:root { --bg:#f7faf5; --ink:#10291f; --accent:#1f6f4a; --soft:#f6d365; }
+header { position:relative; min-height:80vh; }
+header p { font-size:1.25rem; max-width:34ch; }
+header::after { content:""; position:absolute; right:10vw; top:30%; width:200px; height:170px; background:var(--ink); border-radius:8px 8px 90px 90px; box-shadow:55px -10px 0 -35px var(--ink), 0 190px 0 -75px var(--accent); }
+.btn { border-radius:99px; transition:transform .2s; }
+.btn:hover { transform:translateY(-3px); }
+article h3 { font-size:1.5rem; }
+.alt { background:var(--ink); color:var(--bg); font-size:1.3rem; }
+@media (max-width:800px) { header::after { display:none; } }
+</style>
+</head>
+<body>
+<nav><strong>Ember &amp; Bean</strong><div><a href="#coffee">Coffee</a><a href="#about">About</a><a href="#reviews">Reviews</a></div></nav>
+<header>
+  <h1>Coffee roasted the week you drink it.</h1>
+  <p>Small batches, delivered to your door while the flavour is at its best.</p>
+  <a class="btn" href="#coffee">See our roasts</a>
+</header>
+<section id="coffee">
+  <h2>Our roasts</h2>
+  <div class="grid">
+    <article><h3>Sunrise</h3><p>Light roast with citrus and honey notes.</p></article>
+    <article><h3>Daybreak</h3><p>Medium roast, smooth with a caramel finish.</p></article>
+    <article><h3>Midnight</h3><p>Dark roast, bold with cocoa depth.</p></article>
+  </div>
+</section>
+<section id="about" class="alt">
+  <h2>About us</h2>
+  <p>We roast to order, so nothing sits on a shelf losing its character.</p>
+</section>
+<section id="reviews">
+  <h2>What drinkers say</h2>
+  <blockquote>“The freshest cup I have made at home.” (sample review)</blockquote>
+</section>
+<footer>hello@example.com | <a href="#">Instagram</a> | <a href="#">Facebook</a></footer>
+</body>
+</html>

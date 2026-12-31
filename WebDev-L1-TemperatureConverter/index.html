@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Converter</title>
+<style>
+:root { --bg:#eef2fb; --ink:#172554; --accent:#1d4ed8; --soft:#dbe4fb; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:5rem; }
+body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
+h1,h2,h3 { font-family:Georgia,serif; line-height:1.2; }
+h1 { font-size:clamp(2.4rem,7vw,4.5rem); }
+h2 { font-size:2rem; margin-bottom:1rem; }
+a { color:inherit; }
+body { min-height:100vh; display:grid; place-items:center; padding:1rem; }
+main { width:100%; max-width:420px; padding:2rem; background:#fff; border-radius:12px; border-top:6px solid var(--accent); }
+h1 { font-size:2rem; margin-bottom:1rem; }
+form { display:grid; gap:.6rem; }
+input, select, button { font:inherit; padding:.7rem; border:1px solid #94a3b8; border-radius:6px; }
+button { background:var(--accent); color:#fff; border:0; cursor:pointer; }
+#result { margin-top:1.25rem; padding:1rem; background:var(--soft); border-radius:6px; white-space:pre-line; }
+#result.error { background:#fee2e2; color:#991b1b; }
+
+h1,h2 { letter-spacing:-.02em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+body { background:linear-gradient(160deg,#172554,#1d4ed8); }
+main { box-shadow:0 24px 60px #0006; }
+.meter { height:14px; margin-top:1rem; border-radius:99px; background:#dbe4fb; overflow:hidden; }
+#fill { height:100%; width:0; background:linear-gradient(90deg,#38bdf8,#f97316); transition:width .5s; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Temperature converter</h1>
+  <form id="form" novalidate>
+    <label for="value">Temperature</label>
+    <input id="value" type="text" inputmode="text" autocomplete="off" placeholder="e.g. 25">
+    <label for="unit">Input unit</label>
+    <select id="unit"><option value="C">Celsius</option><option value="F">Fahrenheit</option><option value="K">Kelvin</option></select>
+    <button>Convert</button>
+  </form>
+  <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+  <p id="result" aria-live="polite">Enter a value to see all three units.</p>
+</main>
+<script>
+const form = document.getElementById('form');
+const input = document.getElementById('value');
+const unit = document.getElementById('unit');
+const result = document.getElementById('result');
+
+// Every conversion goes through Celsius
+const toCelsius = {
+  C: v => v,
+  F: v => (v - 32) * 5 / 9,
+  K: v => v - 273.15
+};
+
+function show(message, isError = false) {
+  result.textContent = message;
+  result.classList.toggle('error', isError);
+  if (isError) document.getElementById('fill').style.width = '0';
+}
+
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const text = input.value.trim();
+  const value = Number(text);
+
+  if (text === '' || !Number.isFinite(value)) {
+    return show('Please enter a number, such as 25 or -10.5.', true);
+  }
+
+  const c = toCelsius[unit.value](value);
+  if (c < -273.15 - 1e-9) {
+    return show('That is below absolute zero (−273.15 °C). Enter a higher value.', true);
+  }
+
+  // Meter runs from -50 °C to 100 °C
+  const level = Math.min(100, Math.max(0, (c + 50) / 1.5));
+  document.getElementById('fill').style.width = level + '%';
+
+  show(`Celsius: ${c.toFixed(2)} °C
+Fahrenheit: ${(c * 9 / 5 + 32).toFixed(2)} °F
+Kelvin: ${(c + 273.15).toFixed(2)} K`);
+});
+</script>
+</body>
+</html>
