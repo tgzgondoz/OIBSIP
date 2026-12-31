@@ -1,68 +1,652 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ember & Bean Coffee</title>
-<style>
-:root { --bg:#fbf7f2; --ink:#2b1a12; --accent:#a4471d; --soft:#efe0cf; }
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:5rem; }
-body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-h1,h2,h3 { font-family:Georgia,serif; line-height:1.2; }
-h1 { font-size:clamp(2.4rem,7vw,4.5rem); }
-h2 { font-size:2rem; margin-bottom:1rem; }
-a { color:inherit; }
-nav { position:sticky; top:0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:1rem 6vw; background:var(--ink); color:var(--bg); }
-nav div { display:flex; gap:1.25rem; }
-nav a { text-decoration:none; }
-section, header { padding:4.5rem 6vw; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:2rem; }
-.btn { display:inline-block; margin-top:1.5rem; padding:.8rem 1.6rem; background:var(--accent); color:#fff; text-decoration:none; border-radius:4px; }
-footer { padding:2rem 6vw; text-align:center; background:var(--ink); color:var(--bg); }
-header { background:var(--soft); min-height:70vh; display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
-h1 { max-width:14ch; margin-bottom:1rem; }
-article { border-top:3px solid var(--accent); padding-top:1rem; }
-.alt { background:var(--soft); }
-blockquote { font:italic 1.4rem Georgia,serif; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ember & Bean · master roast</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f9f6f0;
+        --surface: #ffffff;
+        --ink: #1e2d24;
+        --ink-light: #2f4036;
+        --accent: #b8642c;
+        --accent-deep: #8f4a1e;
+        --soft: #efe2d1;
+        --gold: #c9a86b;
+        --shadow:
+          0 20px 35px -12px rgba(0, 0, 0, 0.15), 0 4px 12px rgba(0, 0, 0, 0.05);
+        --radius: 24px;
+      }
 
-h1,h2 { letter-spacing:-.02em; }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
-:root { --bg:#f7faf5; --ink:#10291f; --accent:#1f6f4a; --soft:#f6d365; }
-header { position:relative; min-height:80vh; }
-header p { font-size:1.25rem; max-width:34ch; }
-header::after { content:""; position:absolute; right:10vw; top:30%; width:200px; height:170px; background:var(--ink); border-radius:8px 8px 90px 90px; box-shadow:55px -10px 0 -35px var(--ink), 0 190px 0 -75px var(--accent); }
-.btn { border-radius:99px; transition:transform .2s; }
-.btn:hover { transform:translateY(-3px); }
-article h3 { font-size:1.5rem; }
-.alt { background:var(--ink); color:var(--bg); font-size:1.3rem; }
-@media (max-width:800px) { header::after { display:none; } }
-</style>
-</head>
-<body>
-<nav><strong>Ember &amp; Bean</strong><div><a href="#coffee">Coffee</a><a href="#about">About</a><a href="#reviews">Reviews</a></div></nav>
-<header>
-  <h1>Coffee roasted the week you drink it.</h1>
-  <p>Small batches, delivered to your door while the flavour is at its best.</p>
-  <a class="btn" href="#coffee">See our roasts</a>
-</header>
-<section id="coffee">
-  <h2>Our roasts</h2>
-  <div class="grid">
-    <article><h3>Sunrise</h3><p>Light roast with citrus and honey notes.</p></article>
-    <article><h3>Daybreak</h3><p>Medium roast, smooth with a caramel finish.</p></article>
-    <article><h3>Midnight</h3><p>Dark roast, bold with cocoa depth.</p></article>
-  </div>
-</section>
-<section id="about" class="alt">
-  <h2>About us</h2>
-  <p>We roast to order, so nothing sits on a shelf losing its character.</p>
-</section>
-<section id="reviews">
-  <h2>What drinkers say</h2>
-  <blockquote>“The freshest cup I have made at home.” (sample review)</blockquote>
-</section>
-<footer>hello@example.com | <a href="#">Instagram</a> | <a href="#">Facebook</a></footer>
-</body>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3,
+      blockquote {
+        font-family: "Playfair Display", Georgia, serif;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 8vw, 4.8rem);
+        line-height: 1.1;
+        max-width: 14ch;
+      }
+
+      h2 {
+        font-size: clamp(2rem, 5vw, 2.8rem);
+        margin-bottom: 1.25rem;
+      }
+
+      h3 {
+        font-size: 1.6rem;
+        margin-bottom: 0.5rem;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* navigation — sleek and sticky */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 6vw;
+        background: rgba(30, 45, 36, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #f9f6f0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      }
+
+      nav strong {
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        font-family: "Playfair Display", serif;
+        color: #fbf3e8;
+      }
+
+      nav div {
+        display: flex;
+        gap: 2rem;
+      }
+
+      nav a {
+        font-weight: 500;
+        font-size: 1.05rem;
+        padding: 0.25rem 0;
+        border-bottom: 2px solid transparent;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+      }
+
+      nav a:hover {
+        border-bottom-color: var(--gold);
+        color: #fbe9d2;
+      }
+
+      /* sections */
+      section,
+      header {
+        padding: 5rem 6vw;
+      }
+
+      /* ===== HEADER — with image collage ===== */
+      header {
+        position: relative;
+        min-height: 85vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        background: var(--soft);
+        overflow: hidden;
+        isolation: isolate;
+      }
+
+      /* Image grid – right side collage (masterpiece look) */
+      .header-visual {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 55%;
+        height: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr;
+        gap: 10px;
+        padding: 1.5rem;
+        opacity: 0.9;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .header-visual img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        transition: transform 0.6s ease;
+        filter: brightness(1.02) contrast(1.05);
+        border: 2px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .header-visual img:nth-child(1) {
+        grid-column: 1 / 2;
+        grid-row: 1 / 3;
+        border-radius: 16px 32px 32px 16px;
+        object-position: 40% 30%;
+        transform: rotate(-1deg) scale(1.02);
+      }
+
+      .header-visual img:nth-child(2) {
+        grid-column: 2 / 3;
+        grid-row: 1 / 2;
+        object-position: 70% 50%;
+        transform: rotate(1deg);
+      }
+
+      .header-visual img:nth-child(3) {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+        object-position: 20% 70%;
+        transform: rotate(2deg);
+      }
+
+      /* overlaid text to keep readability */
+      header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(239, 226, 209, 0.92) 0%,
+          rgba(239, 226, 209, 0.6) 35%,
+          rgba(239, 226, 209, 0.2) 70%,
+          rgba(239, 226, 209, 0) 100%
+        );
+        z-index: 1;
+        pointer-events: none;
+      }
+
+      header > * {
+        position: relative;
+        z-index: 3;
+      }
+
+      header p {
+        font-size: 1.3rem;
+        max-width: 38ch;
+        margin-top: 0.5rem;
+        font-weight: 400;
+        color: #2d3f35;
+      }
+
+      .btn {
+        display: inline-block;
+        margin-top: 2rem;
+        padding: 1rem 2.5rem;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        border-radius: 99px;
+        box-shadow: 0 10px 20px -8px rgba(180, 100, 44, 0.4);
+        transition:
+          transform 0.2s,
+          background 0.2s,
+          box-shadow 0.2s;
+        font-size: 1.05rem;
+        letter-spacing: 0.3px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      .btn:hover {
+        transform: translateY(-4px);
+        background: var(--accent-deep);
+        box-shadow: 0 18px 28px -10px rgba(180, 100, 44, 0.5);
+      }
+
+      /* ===== COFFEE CARDS WITH IMAGES ===== */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 2.2rem;
+        margin-top: 2rem;
+      }
+
+      article {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 1.5rem 1.5rem 2rem;
+        box-shadow: var(--shadow);
+        border: 1px solid rgba(239, 226, 209, 0.5);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+      }
+
+      article:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.2);
+      }
+
+      .card-img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 16px;
+        margin-bottom: 1.4rem;
+        box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.1);
+        background: #e5d9cc;
+        transition: transform 0.4s;
+      }
+
+      article:hover .card-img {
+        transform: scale(1.02);
+      }
+
+      article h3 {
+        margin-bottom: 0.4rem;
+        color: var(--accent-deep);
+        font-weight: 600;
+      }
+
+      article p {
+        color: #3e4d43;
+        font-weight: 400;
+        font-size: 1rem;
+        margin-bottom: 0.5rem;
+        flex-grow: 1;
+      }
+
+      /* little roast tag */
+      .roast-tag {
+        display: inline-block;
+        margin-top: 1rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        background: var(--soft);
+        padding: 0.3rem 1rem;
+        border-radius: 99px;
+        color: var(--ink);
+        align-self: flex-start;
+      }
+
+      /* ===== ABOUT SECTION – with image ===== */
+      .alt {
+        background: var(--ink);
+        color: #f3ede5;
+        border-radius: 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .about-content {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 3rem;
+        align-items: center;
+      }
+
+      .about-text {
+        flex: 1 1 300px;
+      }
+
+      .about-image {
+        flex: 1 1 300px;
+        border-radius: 32px;
+        overflow: hidden;
+        box-shadow: 0 30px 40px -15px rgba(0, 0, 0, 0.5);
+        aspect-ratio: 4 / 3;
+      }
+
+      .about-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 0.7s;
+      }
+
+      .about-image:hover img {
+        transform: scale(1.03);
+      }
+
+      .alt h2 {
+        color: #f3ede5;
+      }
+
+      .alt p {
+        font-size: 1.25rem;
+        color: #cfc5b8;
+        max-width: 50ch;
+      }
+
+      /* ===== REVIEWS ===== */
+      .review-wrapper {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: center;
+      }
+
+      blockquote {
+        flex: 2 1 300px;
+        font-size: 1.6rem;
+        font-style: italic;
+        color: var(--ink);
+        padding: 0.5rem 0 0.5rem 2rem;
+        border-left: 5px solid var(--accent);
+        line-height: 1.5;
+        font-weight: 500;
+      }
+
+      .review-img {
+        flex: 1 1 180px;
+        border-radius: 50%;
+        width: 160px;
+        height: 160px;
+        object-fit: cover;
+        box-shadow: var(--shadow);
+        border: 4px solid var(--surface);
+        justify-self: center;
+      }
+
+      .review-meta {
+        flex: 0 0 auto;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+      }
+
+      .review-meta .name {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--accent-deep);
+      }
+
+      .review-meta .role {
+        font-size: 0.9rem;
+        color: #6b7b6f;
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        padding: 2.5rem 6vw;
+        text-align: center;
+        background: var(--ink);
+        color: #d9d0c4;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem 2.5rem;
+        font-size: 1.05rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      footer a {
+        color: #e7d7c2;
+        font-weight: 500;
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.2s;
+      }
+
+      footer a:hover {
+        border-bottom-color: var(--gold);
+      }
+
+      /* focus and accessibility */
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #f59e0b;
+        outline-offset: 3px;
+      }
+
+      /* responsive */
+      @media (max-width: 1000px) {
+        .header-visual {
+          width: 50%;
+          opacity: 0.7;
+        }
+        header::before {
+          background: linear-gradient(
+            90deg,
+            rgba(239, 226, 209, 0.95) 0%,
+            rgba(239, 226, 209, 0.75) 45%,
+            rgba(239, 226, 209, 0.2) 80%
+          );
+        }
+      }
+
+      @media (max-width: 800px) {
+        .header-visual {
+          display: none;
+        }
+        header::before {
+          background: transparent;
+        }
+        header {
+          background: var(--soft);
+          min-height: 70vh;
+        }
+        h1 {
+          max-width: 18ch;
+        }
+        .about-content {
+          flex-direction: column;
+          text-align: center;
+        }
+        .about-text p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .review-wrapper {
+          flex-direction: column;
+          text-align: center;
+        }
+        blockquote {
+          border-left: none;
+          padding-left: 0;
+          border-top: 3px solid var(--accent);
+          padding-top: 1.5rem;
+        }
+        .review-meta {
+          align-items: center;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+
+      /* subtle grain / warmth */
+      body::after {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        background: rgba(235, 220, 200, 0.02);
+        z-index: 9999;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <strong>Ember &amp; Bean</strong>
+      <div>
+        <a href="#coffee">Coffee</a>
+        <a href="#about">About</a>
+        <a href="#reviews">Reviews</a>
+      </div>
+    </nav>
+
+    <header>
+      <!-- Image collage – master piece visuals -->
+      <div class="header-visual" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?q=80&w=600&auto=format&fit=crop"
+          alt="Pouring freshly brewed coffee into a cup"
+          loading="eager"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?q=80&w=400&auto=format&fit=crop"
+          alt="Coffee beans close-up"
+          loading="lazy"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=400&auto=format&fit=crop"
+          alt="Roasted coffee beans in a scoop"
+          loading="lazy"
+        />
+      </div>
+
+      <h1>Coffee roasted the week you drink it.</h1>
+      <p>
+        Small batches, delivered to your door while the flavour is at its best.
+      </p>
+      <a class="btn" href="#coffee">See our roasts</a>
+    </header>
+
+    <section id="coffee">
+      <h2>Our roasts</h2>
+      <div class="grid">
+        <article>
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1589396575653-c09c794ff6a6?q=80&w=600&auto=format&fit=crop"
+            alt="Sunrise light roast coffee with citrus notes"
+            loading="lazy"
+          />
+          <h3>Sunrise</h3>
+          <p>Light roast with citrus and honey notes.</p>
+          <span class="roast-tag">light · floral</span>
+        </article>
+        <article>
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?q=80&w=600&auto=format&fit=crop"
+            alt="Daybreak medium roast coffee with caramel finish"
+            loading="lazy"
+          />
+          <h3>Daybreak</h3>
+          <p>Medium roast, smooth with a caramel finish.</p>
+          <span class="roast-tag">medium · balanced</span>
+        </article>
+        <article>
+          <img
+            class="card-img"
+            src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13?q=80&w=600&auto=format&fit=crop"
+            alt="Midnight dark roast coffee with cocoa depth"
+            loading="lazy"
+          />
+          <h3>Midnight</h3>
+          <p>Dark roast, bold with cocoa depth.</p>
+          <span class="roast-tag">dark · intense</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="alt">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>About us</h2>
+          <p>
+            We roast to order, so nothing sits on a shelf losing its character.
+            Each batch is profiled, cupped, and shipped within 48 hours — that’s
+            our promise.
+          </p>
+        </div>
+        <div class="about-image">
+          <img
+            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=800&auto=format&fit=crop"
+            alt="Roaster inspecting freshly roasted coffee beans"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews">
+      <h2>What drinkers say</h2>
+      <div class="review-wrapper">
+        <blockquote>
+          “The freshest cup I have made at home — notes of dark chocolate and
+          cherry, absolutely alive.”
+        </blockquote>
+        <div class="review-meta">
+          <img
+            class="review-img"
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=300&auto=format&fit=crop"
+            alt="Portrait of a smiling customer"
+            loading="lazy"
+          />
+          <span class="name">Maya Chen</span>
+          <span class="role">home barista &amp; coffee lover</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>hello@example.com</span>
+      <a href="#">Instagram</a>
+      <a href="#">Facebook</a>
+      <span style="opacity: 0.7">© 2025 Ember &amp; Bean</span>
+    </footer>
+  </body>
 </html>
+```

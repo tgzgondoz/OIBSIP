@@ -1,59 +1,668 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tatenda | Web Developer</title>
-<style>
-:root { --bg:#f5f8f7; --ink:#12302d; --accent:#0f766e; --soft:#dcebe8; }
-* { margin:0; padding:0; box-sizing:border-box; }
-html { scroll-behavior:smooth; scroll-padding-top:5rem; }
-body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; }
-h1,h2,h3 { font-family:Georgia,serif; line-height:1.2; }
-h1 { font-size:clamp(2.4rem,7vw,4.5rem); }
-h2 { font-size:2rem; margin-bottom:1rem; }
-a { color:inherit; }
-nav { position:sticky; top:0; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; padding:1rem 6vw; background:var(--ink); color:var(--bg); }
-nav div { display:flex; gap:1.25rem; }
-nav a { text-decoration:none; }
-section, header { padding:4.5rem 6vw; }
-.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:2rem; }
-.btn { display:inline-block; margin-top:1.5rem; padding:.8rem 1.6rem; background:var(--accent); color:#fff; text-decoration:none; border-radius:4px; }
-footer { padding:2rem 6vw; text-align:center; background:var(--ink); color:var(--bg); }
-header { text-align:center; background:var(--soft); }
-.avatar { width:130px; height:130px; margin:0 auto 1rem; display:grid; place-items:center; border-radius:50%; background:var(--accent); color:#fff; font:4rem Georgia,serif; }
-ul { list-style:none; }
-li { padding:1rem; border-left:4px solid var(--accent); background:var(--soft); }
-article { padding:1.5rem; border:1px solid var(--accent); border-radius:8px; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tatenda · Web Developer &amp; Designer</title>
+    <!-- Premium fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Space+Grotesk:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f7f9fc;
+        --ink: #131a3a;
+        --ink-light: #2c3560;
+        --accent: #4338ca;
+        --accent-glow: #6366f1;
+        --soft: #eef0ff;
+        --gold: #fbbf24;
+        --radius: 20px;
+        --shadow-sm: 0 8px 20px -8px rgba(19, 26, 58, 0.12);
+        --shadow-lg: 0 30px 50px -20px rgba(19, 26, 58, 0.35);
+      }
 
-h1,h2 { letter-spacing:-.02em; }
-a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline:3px solid #f59e0b; outline-offset:3px; }
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
-:root { --bg:#fff; --ink:#131a3a; --accent:#4338ca; --soft:#eef0ff; }
-header { background:var(--ink); color:#fff; text-align:left; padding-block:7rem; }
-.avatar { margin:0 0 1.5rem; border:5px solid #a5b4fc; }
-header p { font-size:1.4rem; color:#c7d2fe; }
-article { transition:transform .2s, box-shadow .2s; }
-article:hover { transform:translateY(-4px); box-shadow:8px 8px 0 var(--soft); }
-</style>
-</head>
-<body>
-<nav><strong>Tatenda</strong><div><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
-<header>
-  <div class="avatar" role="img" aria-label="Avatar placeholder">T</div>
-  <h1>Tatenda</h1>
-  <p>Web developer and designer</p>
-</header>
-<section id="about"><h2>About me</h2><p>I am a web development intern who enjoys turning ideas into clean, responsive websites. I am building my skills in front-end development and design.</p></section>
-<section id="skills"><h2>Skills</h2><ul class="grid"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Git and GitHub</li></ul></section>
-<section id="projects">
-  <h2>Projects</h2>
-  <div class="grid">
-    <article><h3>Coffee landing page</h3><p>A responsive one-page site for a fictional coffee brand.</p><a href="https://github.com/YOUR-USERNAME/OIBSIP">View on GitHub</a></article>
-    <article><h3>Temperature converter</h3><p>Converts Celsius, Fahrenheit and Kelvin with input checks.</p><a href="https://github.com/YOUR-USERNAME/OIBSIP">View on GitHub</a></article>
-  </div>
-</section>
-<section id="contact"><h2>Contact</h2><p>Tatenda<br><a href="mailto:you@example.com">you@example.com</a><br><a href="https://github.com/YOUR-USERNAME">GitHub</a> | <a href="https://linkedin.com/in/YOUR-PROFILE">LinkedIn</a></p></section>
-<footer>Designed and built by Tatenda</footer>
-</body>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 6rem;
+      }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Space Grotesk", Georgia, serif;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+      }
+
+      h1 {
+        font-size: clamp(2.8rem, 8vw, 4.6rem);
+      }
+
+      h2 {
+        font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+        margin-bottom: 1.25rem;
+      }
+
+      h3 {
+        font-size: 1.4rem;
+        margin-bottom: 0.5rem;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ===== NAVIGATION ===== */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 6vw;
+        background: rgba(19, 26, 58, 0.92);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #fff;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      }
+
+      nav strong {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        background: linear-gradient(135deg, #fff, #c7d2fe);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      nav div {
+        display: flex;
+        gap: 2rem;
+      }
+
+      nav a {
+        font-weight: 500;
+        font-size: 1rem;
+        padding: 0.25rem 0;
+        border-bottom: 2px solid transparent;
+        transition: border-color 0.2s, color 0.2s;
+        color: #d9defa;
+      }
+
+      nav a:hover {
+        border-bottom-color: var(--gold);
+        color: #fff;
+      }
+
+      /* ===== HEADER ===== */
+      header {
+        position: relative;
+        background: var(--ink);
+        color: #fff;
+        padding: 6rem 6vw 5rem;
+        text-align: left;
+        overflow: hidden;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 3rem;
+        isolation: isolate;
+      }
+
+      /* subtle gradient glow */
+      header::before {
+        content: "";
+        position: absolute;
+        top: -30%;
+        right: -10%;
+        width: 70%;
+        height: 140%;
+        background: radial-gradient(
+          circle at 30% 40%,
+          rgba(99, 102, 241, 0.25),
+          transparent 70%
+        );
+        z-index: -1;
+      }
+
+      header::after {
+        content: "";
+        position: absolute;
+        bottom: -20%;
+        left: -10%;
+        width: 50%;
+        height: 80%;
+        background: radial-gradient(
+          circle at 60% 60%,
+          rgba(251, 191, 36, 0.12),
+          transparent 70%
+        );
+        z-index: -1;
+      }
+
+      .header-text {
+        flex: 1 1 320px;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* avatar – real image + fallback style */
+      .avatar-wrap {
+        flex: 0 0 auto;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .avatar-img {
+        width: 190px;
+        height: 190px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 5px solid var(--accent-glow);
+        box-shadow: 0 0 0 8px rgba(99, 102, 241, 0.2),
+          0 25px 40px -12px rgba(0, 0, 0, 0.5);
+        transition: transform 0.4s;
+        background: var(--accent);
+        display: grid;
+        place-items: center;
+        font-size: 5rem;
+        font-family: "Space Grotesk", serif;
+        color: #fff;
+      }
+
+      .avatar-img:hover {
+        transform: scale(1.02);
+      }
+
+      /* small caption under avatar */
+      .avatar-caption {
+        font-size: 0.85rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #a5b4fc;
+        font-weight: 500;
+      }
+
+      header h1 {
+        font-size: clamp(2.8rem, 7vw, 4.6rem);
+        line-height: 1.05;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, #ffffff, #c7d2fe);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+
+      header p {
+        font-size: 1.4rem;
+        color: #c7d2fe;
+        font-weight: 400;
+        max-width: 32ch;
+        margin-bottom: 1.8rem;
+      }
+
+      /* action button */
+      .btn {
+        display: inline-block;
+        margin-top: 0.5rem;
+        padding: 0.9rem 2.2rem;
+        background: var(--accent);
+        color: #fff;
+        font-weight: 600;
+        border-radius: 99px;
+        box-shadow: 0 12px 25px -10px rgba(67, 56, 202, 0.5);
+        transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+        font-size: 1rem;
+        letter-spacing: 0.2px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .btn:hover {
+        transform: translateY(-3px);
+        background: #4f46e5;
+        box-shadow: 0 18px 28px -10px rgba(67, 56, 202, 0.7);
+      }
+
+      /* ===== SECTIONS ===== */
+      section {
+        padding: 5rem 6vw;
+      }
+
+      /* ===== ABOUT ===== */
+      #about p {
+        font-size: 1.2rem;
+        max-width: 65ch;
+        color: var(--ink-light);
+      }
+
+      /* ===== SKILLS – grid with cards ===== */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 1.5rem;
+        margin-top: 1.8rem;
+      }
+
+      .skill-card {
+        background: var(--surface);
+        padding: 1.8rem 1.2rem;
+        border-radius: var(--radius);
+        border: 1px solid rgba(67, 56, 202, 0.12);
+        box-shadow: var(--shadow-sm);
+        text-align: center;
+        font-weight: 600;
+        font-size: 1.15rem;
+        color: var(--ink);
+        transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.8rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .skill-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--accent);
+        opacity: 0.2;
+      }
+
+      .skill-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--accent);
+        box-shadow: 0 20px 30px -12px rgba(67, 56, 202, 0.25);
+      }
+
+      .skill-icon {
+        font-size: 2.2rem;
+        line-height: 1;
+        font-family: "Space Grotesk", sans-serif;
+        color: var(--accent);
+      }
+
+      /* ===== PROJECTS ===== */
+      .projects-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+        margin-top: 2rem;
+      }
+
+      .project-card {
+        background: var(--surface);
+        border-radius: var(--radius);
+        padding: 1.8rem 1.8rem 2rem;
+        border: 1px solid rgba(67, 56, 202, 0.1);
+        box-shadow: var(--shadow-sm);
+        transition: transform 0.3s, box-shadow 0.3s;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .project-card::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 6px;
+        background: linear-gradient(90deg, var(--accent), var(--accent-glow));
+        opacity: 0.3;
+        transition: opacity 0.3s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 25px 35px -12px rgba(19, 26, 58, 0.2);
+      }
+
+      .project-card:hover::after {
+        opacity: 1;
+      }
+
+      .project-img {
+        width: 100%;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 14px;
+        margin-bottom: 1.4rem;
+        box-shadow: 0 8px 18px -8px rgba(0, 0, 0, 0.15);
+        background: #e0e5f5;
+        transition: transform 0.4s;
+      }
+
+      .project-card:hover .project-img {
+        transform: scale(1.02);
+      }
+
+      .project-card h3 {
+        color: var(--accent);
+        font-size: 1.45rem;
+      }
+
+      .project-card p {
+        color: var(--ink-light);
+        flex-grow: 1;
+        margin-bottom: 1.2rem;
+        font-size: 0.98rem;
+      }
+
+      .project-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        color: var(--accent);
+        margin-top: auto;
+        border-bottom: 1.5px solid transparent;
+        transition: border-color 0.2s, color 0.2s;
+        align-self: flex-start;
+        padding-bottom: 2px;
+        font-size: 0.98rem;
+      }
+
+      .project-link:hover {
+        border-bottom-color: var(--accent);
+        color: #3730a3;
+      }
+
+      .project-link span {
+        font-size: 1.2rem;
+        line-height: 1;
+      }
+
+      /* ===== CONTACT ===== */
+      #contact {
+        background: var(--surface);
+        border-radius: var(--radius);
+        margin: 2rem 6vw 4rem;
+        padding: 3rem 2.5rem;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid rgba(67, 56, 202, 0.08);
+      }
+
+      .contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .contact-info p {
+        font-size: 1.15rem;
+        margin-bottom: 0.5rem;
+        color: var(--ink-light);
+      }
+
+      .contact-info strong {
+        font-family: "Space Grotesk", sans-serif;
+        font-size: 1.3rem;
+        color: var(--ink);
+        display: block;
+        margin-bottom: 0.5rem;
+      }
+
+      .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem 1.5rem;
+        align-items: center;
+      }
+
+      .contact-links a {
+        font-weight: 500;
+        color: var(--accent);
+        border-bottom: 1.5px solid transparent;
+        transition: border-color 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .contact-links a:hover {
+        border-bottom-color: var(--accent);
+      }
+
+      /* ===== FOOTER ===== */
+      footer {
+        padding: 2rem 6vw;
+        text-align: center;
+        background: var(--ink);
+        color: #a5b4fc;
+        font-size: 0.95rem;
+        letter-spacing: 0.02em;
+      }
+
+      /* ===== FOCUS & ACCESSIBILITY ===== */
+      a:focus-visible,
+      button:focus-visible,
+      input:focus-visible,
+      select:focus-visible {
+        outline: 3px solid #f59e0b;
+        outline-offset: 3px;
+      }
+
+      /* ===== RESPONSIVE ===== */
+      @media (max-width: 800px) {
+        header {
+          flex-direction: column-reverse;
+          text-align: center;
+          padding: 4rem 6vw 3rem;
+        }
+        .header-text {
+          text-align: center;
+        }
+        header p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .avatar-wrap {
+          margin-bottom: 0.5rem;
+        }
+        nav {
+          justify-content: center;
+          gap: 0.8rem;
+          flex-wrap: wrap;
+        }
+        nav div {
+          gap: 1rem;
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        .contact-row {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        #contact {
+          margin: 1.5rem 6vw 3rem;
+          padding: 2rem 1.5rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition: none !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <strong>Tatenda</strong>
+      <div>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header>
+      <div class="header-text">
+        <h1>Tatenda</h1>
+        <p>Web developer and designer</p>
+        <a class="btn" href="#projects">View my work</a>
+      </div>
+
+      <div class="avatar-wrap">
+        <img
+          class="avatar-img"
+          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=400&auto=format&fit=crop"
+          alt="Portrait of Tatenda, web developer and designer"
+          loading="eager"
+        />
+        <span class="avatar-caption">available for work</span>
+      </div>
+    </header>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p>
+        I am a web development intern who enjoys turning ideas into clean,
+        responsive websites. I am building my skills in front-end development
+        and design — with a focus on accessible, performant interfaces.
+      </p>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <span class="skill-icon">⬡</span>
+          HTML5
+        </div>
+        <div class="skill-card">
+          <span class="skill-icon">◈</span>
+          CSS3
+        </div>
+        <div class="skill-card">
+          <span class="skill-icon">⬢</span>
+          JavaScript
+        </div>
+        <div class="skill-card">
+          <span class="skill-icon">◉</span>
+          Git &amp; GitHub
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <article class="project-card">
+          <img
+            class="project-img"
+            src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?q=80&w=600&auto=format&fit=crop"
+            alt="Aromatic coffee cup representing the coffee landing page project"
+            loading="lazy"
+          />
+          <h3>Coffee landing page</h3>
+          <p>A responsive one-page site for a fictional coffee brand.</p>
+          <a
+            class="project-link"
+            href="https://github.com/YOUR-USERNAME/OIBSIP"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on GitHub <span>→</span>
+          </a>
+        </article>
+
+        <article class="project-card">
+          <img
+            class="project-img"
+            src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?q=80&w=600&auto=format&fit=crop"
+            alt="Temperature gauge representing the temperature converter project"
+            loading="lazy"
+          />
+          <h3>Temperature converter</h3>
+          <p>Converts Celsius, Fahrenheit and Kelvin with input checks.</p>
+          <a
+            class="project-link"
+            href="https://github.com/YOUR-USERNAME/OIBSIP"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            View on GitHub <span>→</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="contact-row">
+        <div class="contact-info">
+          <strong>Tatenda</strong>
+          <p>
+            <a href="mailto:you@example.com">you@example.com</a>
+          </p>
+        </div>
+        <div class="contact-links">
+          <a
+            href="https://github.com/YOUR-USERNAME"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ⌘ GitHub
+          </a>
+          <a
+            href="https://linkedin.com/in/YOUR-PROFILE"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            ◈ LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>Designed and built by Tatenda</footer>
+  </body>
 </html>
